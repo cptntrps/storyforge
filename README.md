@@ -21,7 +21,7 @@ go, rebuilds the deck from one contract, `story.json`, into a PPTX and a one-fil
 ```
 git clone https://github.com/cptntrps/storyforge && cd storyforge
 pip install jsonschema python-pptx openpyxl playwright pyyaml && python3 -m playwright install chromium
-git clone https://github.com/cptntrps/svg-charts ~/repos/svg-charts   # or set STORYFORGE_SVG_CHARTS
+git clone https://github.com/cptntrps/svg-charts ../svg-charts   # or set STORYFORGE_SVG_CHARTS
 ```
 
 Optional: [DeckCraft](https://github.com/storytold/deckcraft) (`deckcraft-cli`) for the PPTX renderer,

@@ -10,7 +10,17 @@ from .checks.charts import BUILDERS, slide_charts
 PKG = Path(__file__).resolve().parent
 BRIDGE = PKG / 'charts_bridge.mjs'
 # The svg-charts module (https://github.com/cptntrps/svg-charts); override with STORYFORGE_SVG_CHARTS.
-DEFAULT_SVG_CHARTS = Path(os.environ.get('STORYFORGE_SVG_CHARTS', str(Path.home() / 'repos/svg-charts/charts.js')))
+def chart_module():
+    override = os.environ.get('STORYFORGE_SVG_CHARTS')
+    if override:
+        return Path(override)
+    sibling = PKG.parent.parent / 'svg-charts/charts.js'
+    if sibling.is_file():
+        return sibling
+    return Path.home() / '.claude/skills/svg-charts/charts.js'
+
+
+DEFAULT_SVG_CHARTS = chart_module()
 # Pixel size per layout so chart text stays legible once the PNG is fitted into its column.
 LAYOUT_SIZES = {'charts_row': (420, 340), 'charts_row+table': (420, 210), 'chart_left': (700, 340), 'chart_full': (900, 330)}
 PASS_THROUGH = ('colors', 'legend', 'valueLabels', 'title', 'unit', 'source', 'annotations', 'labels', 'series', 'data', 'items', 'groups', 'rows', 'columns',
